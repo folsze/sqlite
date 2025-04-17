@@ -2099,8 +2099,15 @@ export class SQLiteDBConnection implements ISQLiteDBConnection {
     }
   }
   async query(statement: string, values?: any[], isSQL92 = true): Promise<DBSQLiteValues> {
+    console.log("CCCCCC");
+    console.error("AAAAAA");
+    throw new Error("BBBBBB");
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
     let res: any;
     try {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       if (values && values.length > 0) {
         res = await this.sqlite.query({
           database: this.dbName,
